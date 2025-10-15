@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScript and jQuery Events - Lab Report</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-color: #f8f8f8;
+      color: #222;
+    }
+    h1 {
+      text-align: center;
+      color: darkblue;
+    }
+    .answers, .form-section {
+      background: white;
+      padding: 15px;
+      border: 1px solid gray;
+      margin-bottom: 25px;
+    }
+    h2 {
+      color: #333;
+    }
+    p {
+      line-height: 1.5em;
+    }
+    input {
+      margin: 5px;
+      padding: 5px;
+    }
+    button {
+      margin: 5px;
+      padding: 7px 12px;
+      border: none;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 10px;
+      padding: 5px;
+      width: 150px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>JavaScript and jQuery Events - Lab Report</h1>
+
+<div class="answers">
+  <h2>Theory Answers</h2>
+
+  <p><b>1. What is an event in JavaScript?</b><br>
+  An event in JavaScript is something that happens on a web page which the browser can detect. It could be anything the user does, such as clicking a button, moving the mouse, typing a key, or even when the web page loads. For example, clicking a button can trigger a JavaScript function that performs a specific task. Events are important because they make web pages interactive and dynamic instead of static.</p>
+
+  <p><b>2. What are the different ways to handle events in JavaScript?</b><br>
+  There are three main ways to handle events in JavaScript. The first is inline event handling, where the event is written directly in the HTML tag, like writing an onclick attribute inside a button tag. The second is using DOM properties, where we assign a function to an element’s event property in JavaScript, like element.onclick = myFunction. The third way is using addEventListener(), which is the most modern and recommended method because it allows multiple functions to respond to the same event.</p>
+
+  <p><b>3. What is the difference between inline event handling and using addEventListener()?</b><br>
+  Inline event handling means writing the event directly inside the HTML element. It is simple but mixes HTML and JavaScript code, which is not good practice. On the other hand, addEventListener() is written in JavaScript and can attach multiple event handlers to the same element. It also gives more control and flexibility because you can remove listeners and handle different types of events more easily.</p>
+
+  <p><b>4. What are keyboard events in JavaScript?</b><br>
+  Keyboard events occur when the user interacts with the keyboard. The main keyboard events are keydown, keypress, and keyup. The keydown event happens when a key is first pressed, keypress occurs while the key is being held down, and keyup happens when the key is released. These events are useful for things like typing validation, shortcuts, and game controls.</p>
+
+  <p><b>5. What are mouse events in JavaScript?</b><br>
+  Mouse events occur when the user uses the mouse on the webpage. Some examples are click, double-click, mouseover, mouseout, mouseenter, and mouseleave. For example, when you move your mouse over a button, you can use a mouseover event to change its color or show a tooltip. Mouse events make the website more interactive and responsive to user actions.</p>
+
+  <p><b>6. What is jQuery, and why is it used?</b><br>
+  jQuery is a lightweight JavaScript library that makes it easier to write JavaScript code. It helps in selecting HTML elements, handling events, and changing the content of a webpage with less code. jQuery is used because it simplifies many common tasks that would normally require long lines of JavaScript. It also works across different browsers, which means developers don’t have to worry about browser compatibility.</p>
+
+  <p><b>7. How do you include jQuery in a webpage?</b><br>
+  To include jQuery in a webpage, we can add a script tag with the link to the jQuery library. The easiest way is by using a CDN (Content Delivery Network) like Google or jQuery’s official site. For example, by linking https://code.jquery.com/jquery-3.6.0.min.js in the script tag, we can use jQuery functions in our page.</p>
+
+  <p><b>8. What is the difference between $(document).ready() and window.onload?</b><br>
+  The main difference is when they run. $(document).ready() runs as soon as the HTML document is fully loaded, even if images and other external files are not yet loaded. window.onload waits until everything including images, styles, and media is completely loaded. That is why $(document).ready() is faster for running scripts that only need the HTML structure.</p>
+
+  <p><b>9. How do you select elements in jQuery? Give examples.</b><br>
+  In jQuery, we use the dollar sign with parentheses to select elements. We can select by ID, class, or tag. For example, $('#idname') selects an element by ID, $('.classname') selects by class, and $('p') selects all paragraph elements. These selectors are similar to CSS selectors, making them easy to understand and use.</p>
+
+  <p><b>10. Explain the use of jQuery event handling methods like click(), submit(), hover(), append(), prepend(), before(), after().</b><br>
+  The click() method runs code when a user clicks an element. The submit() method runs when a form is submitted. The hover() method can perform actions when the mouse goes over or leaves an element. The append() and prepend() methods are used to add content inside an element either at the end or beginning. The before() and after() methods add content outside the selected element before or after it in the HTML structure.</p>
+
+  <p><b>11. What is the difference between html(), css(), text(), and val() in jQuery?</b><br>
+  The html() method is used to change or get the HTML content inside an element. The text() method changes or gets only the plain text without HTML tags. The css() method is used to set or change the style of an element such as color, font, or border. The val() method is mainly used for input fields to get or set their values. These methods make DOM manipulation very easy.</p>
+
+  <p><b>12. How do you show, hide, and toggle elements in jQuery?</b><br>
+  In jQuery, we can use show() to make an element visible and hide() to make it invisible. The toggle() method switches between both, so if an element is visible it will hide it, and if it is hidden it will show it. These are often used in menus, popups, and animations to control the visibility of different parts of a webpage.</p>
+</div>
+
+<div class="form-section">
+  <h2>DOM Manipulation and Event Handling (Form)</h2>
+  <form id="form1">
+    <input type="number" id="num1" placeholder="Enter number 1">
+    <input type="number" id="num2" placeholder="Enter number 2"><br>
+    <input type="text" id="result" readonly placeholder="Result here"><br>
+
+    <button id="add" style="background-color: lightgreen;">Add</button>
+    <button id="sub" style="background-color: lightcoral;">Subtract</button>
+    <button id="mul" style="background-color: lightblue;">Multiply</button>
+    <button id="div" style="background-color: khaki;">Divide</button>
+    <button id="mod" style="background-color: plum;">Modulus</button>
+  </form>
+</div>
+
+<script>
+$(document).ready(function(){
+
+  function calc(op){
+    let n1 = parseFloat($("#num1").val());
+    let n2 = parseFloat($("#num2").val());
+    let res = 0;
+    if(isNaN(n1) || isNaN(n2)) {
+      $("#result").val("Please enter numbers");
+      return;
+    }
+    switch(op){
+      case "add": res = n1 + n2; break;
+      case "sub": res = n1 - n2; break;
+      case "mul": res = n1 * n2; break;
+      case "div": res = n2 !== 0 ? n1 / n2 : "Cannot divide by 0"; break;
+      case "mod": res = n1 % n2; break;
+    }
+    $("#result").val(res);
+  }
+
+  // Mouse events
+  $("button").on("mouseenter", function(){
+    $(this).css("border", "2px solid black");
+  }).on("mouseleave", function(){
+    $(this).css("border", "none");
+  });
+
+  // Keyboard events on input
+  $("#num1, #num2").on("keydown", function(){
+    $(this).css("background-color", "#e0f7fa");
+  }).on("keyup", function(){
+    $(this).css("background-color", "white");
+  });
+
+  // Button click events
+  $("#add").click(function(e){ e.preventDefault(); calc("add"); colorChange($(this)); });
+  $("#sub").click(function(e){ e.preventDefault(); calc("sub"); colorChange($(this)); });
+  $("#mul").click(function(e){ e.preventDefault(); calc("mul"); colorChange($(this)); });
+  $("#div").click(function(e){ e.preventDefault(); calc("div"); colorChange($(this)); });
+  $("#mod").click(function(e){ e.preventDefault(); calc("mod"); colorChange($(this)); });
+
+  function colorChange(btn){
+    let color = btn.css("background-color");
+    $("#result").css({
+      "color": color,
+      "border": "2px solid " + color
+    });
+  }
+
+});
+</script>
+
+</body>
+</html>
